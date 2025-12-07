@@ -1,0 +1,234 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+    color: #e0e0ff;
+    min-height: 100vh;
+    padding: 30px 20px;
+    overflow-x: hidden;
+}
+
+h1 {
+    text-align: center;
+    font-size: 3.5rem;
+    background: linear-gradient(90deg, #ff6b6b, #f06595, #cc5de8, #845, #7950f2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+    font-weight: 800;
+    text-shadow: 0 0 40px rgba(255, 105, 180, 0.4);
+}
+
+h3 {
+    color: #b197fc;
+    margin-bottom: 20px;
+    font-size: 1.7rem;
+    text-align: center;
+}
+
+/* Add Movie Form – Glassmorphism Style */
+form#add-movie-form {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 35px;
+    max-width: 600px;
+    margin: 0 auto 50px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 16px;
+    margin: 12px 0;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    font-size: 1.1rem;
+    transition: all 0.4s ease;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+input:focus {
+    outline: none;
+    border-color: #cc5de8;
+    box-shadow: 0 0 20px rgba(204, 93, 232, 0.4);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+button[type="submit"] {
+    background: center;
+    background: linear-gradient(135deg, #ff6b6b, #cc5de8);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(204, 93, 232, 0.4);
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(204, 93, 232, 0.6);
+}
+
+/* Fancy divider */
+hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #cc5de8, transparent);
+    margin: 50px 0;
+    box-shadow: 0 0 15px rgba(204, 93, 232, 0.5);
+}
+
+#search-input {
+    width: 100%;
+    max-width: 700px;
+    margin: 30px auto;
+    display: block;
+    padding: 18px 24px;
+    font-size: 1.2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s;
+}
+
+#search-input:focus {
+    border-color: #ff6b6b;
+    box-shadow: 0 0 25px rgba(255, 107, 107, 0.5);
+    transform: scale(1.02);
+}
+
+#search-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Movie Cards – The Magic Happens Here */
+#movie-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 30px;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.movie-item {
+    background: linear-gradient(145deg, rgba(30, 30, 60, 0.7), rgba(15, 15, 35, 0.9));
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.movie-item:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 25px 60px rgba(204, 93, 232, 0.4);
+    border-color: #cc5de8;
+}
+
+.movie-item p {
+    padding: 25px 25px 20px;
+    font-size: 1.25rem;
+    color: #e0e0ff;
+}
+
+.movie-item strong {
+    background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 1.5rem;
+}
+
+/* Buttons inside cards */
+.movie-item button {
+    margin: 8px 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+/* Edit Button */
+.movie-item button:first-of-type {
+    background: linear-gradient(135deg, #74c0fc, #4dabf7);
+    color: white;
+}
+
+.movie-item button:first-of-type:hover {
+    background: #339af0;
+    transform: scale(1.1);
+    box-shadow: 0 10px 20px rgba(51, 154, 240, 0.4);
+}
+
+/* Delete Button */
+.movie-item button:last-of-type {
+    background: linear-gradient(135deg, #ff8787, #f065de8);
+    color: white;
+}
+
+.movie-item button:last-of-type:hover {
+    background: #e03131;
+    transform: scale(1.1);
+    box-shadow: 0 10px 20px rgba(224, 49, 49, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    h1 { font-size: 2.8rem; }
+    #movie-list { grid-template-columns: 1fr; padding: 10px; }
+    form#add-movie-form { padding: 25px; }
+}
+
+.movie-actions {
+    padding: 0 25px 25px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.edit-btn {
+    background: linear-gradient(135deg, #74c0fc, #4dabf7);
+}
+
+.edit-btn:hover {
+    background: #339af0;
+    transform: scale(1.1);
+}
+
+.delete-btn {
+    background: linear-gradient(135deg, #ff8787, #ff6b6b);
+}
+
+.delete-btn:hover {
+    background: #e03131;
+    transform: scale(1.1);
+}

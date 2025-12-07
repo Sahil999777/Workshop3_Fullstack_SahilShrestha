@@ -1,0 +1,22 @@
+{
+  "movies": [
+    {
+      "id": "a244",
+      "title": "Hello",
+      "year": 99999,
+      "genre": "Sci-fi"
+    },
+    {
+      "id": "e359",
+      "title": "Hey",
+      "genre": "Tech",
+      "year": 888
+    },
+    {
+      "id": "4fee",
+      "title": "Predator",
+      "genre": "Hunting",
+      "year": 777
+    }
+  ]
+}
